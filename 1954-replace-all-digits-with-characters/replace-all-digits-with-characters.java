@@ -4,29 +4,22 @@ class Solution {
     private char shift(char ch, int idx) {
         int effectiveIdx = (idx % 26);
         char newChar = (char)(ch + effectiveIdx);
-
         return newChar;
     }
 
     public String replaceDigits(String s) {
-        
-        int length = s.length();
+        char[] result = s.toCharArray();
 
-        StringBuilder result = new StringBuilder(length);
-
-        for (int start = 0; start < length; start++) {
-
-            char currentChar = s.charAt(start);
-
-            // If the digit then update it with the shifted character
-            if (Character.isDigit(currentChar)) {
-                char shiftChar = shift(s.charAt(start - 1), currentChar - '0');
-                result.append(shiftChar);
-            } else {
-                result.append(currentChar);
-            }
+        for (int start = 1; start < s.length(); start+=2) {
+            result[start] = shift(s.charAt(start-1), s.charAt(start)-'0');
         }
 
-        return result.toString();
+        return new String(result);
     }
+
+    /*
+        Anlysis:
+            Time Complexity  : O(n)
+            Space Complexity : O(n)
+    */
 }
